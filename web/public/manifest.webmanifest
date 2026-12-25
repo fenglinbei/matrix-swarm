@@ -1,0 +1,80 @@
+{
+  "id": "/",
+  "name": "Matrix Swarm",
+  "short_name": "Matrix Swarm",
+  "description": "Cross-session, cross-model, and cross-host multi-agent #seq board, Git worktree orchestrator, quota-aware router, and GPU lease cockpit.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0A0C0F",
+  "theme_color": "#0E1115",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Swarm 协同驾驶舱",
+      "short_name": "Swarm",
+      "description": "打开跨会话多 Agent 工作群协同驾驶舱",
+      "url": "/#swarm",
+      "icons": [
+        {
+          "src": "/pwa-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "AI 额度台",
+      "short_name": "AI 额度台",
+      "description": "查看多账号 AI 订阅实时余量与四角色异构路由建议",
+      "url": "/#quotas",
+      "icons": [
+        {
+          "src": "/pwa-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "节点与 GPU 租约",
+      "short_name": "节点与租约",
+      "description": "打开 Matrix Swarm 节点与 GPU 租约总览",
+      "url": "/#nodes",
+      "icons": [
+        {
+          "src": "/pwa-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

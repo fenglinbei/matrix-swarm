@@ -1,0 +1,50 @@
+# Python & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / Web build artifacts (built into matrix_swarm/_web_dist during wheel packaging)
+node_modules/
+web/node_modules/
+web/dist/
+matrix_swarm/_web_dist/*
+!matrix_swarm/_web_dist/.gitkeep
+uv.lock
+
+# Runtime SQLite, tokens & secrets
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+.env
+.env.*
+!*example*
+bootstrap-tokens.json
+local-node-token*
+*.pem
+*.key
+*.pfx
+
+# Large media, weights & datasets (>= 50 MB / models)
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.mp4
+*.mov
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/

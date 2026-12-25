@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrix-swarm"
+version = "0.1.0"
+description = "Cross-session, cross-model (Claude, Codex, Gemini) & cross-host multi-agent #seq board, Git worktree orchestrator, quota-aware router, and GPU lease cockpit."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Matrix Swarm Contributors"}
+]
+keywords = ["multi-agent", "mcp", "claude-code", "codex", "gemini", "git-worktree", "swarm", "gpu-lease"]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "aiosqlite>=0.20.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.5.0",
+    "pyyaml>=6.0.1",
+    "tomli>=2.0.1; python_version < '3.11'",
+]
+
+[project.urls]
+Homepage = "https://github.com/fenglinbei/matrix-swarm"
+Repository = "https://github.com/fenglinbei/matrix-swarm"
+Issues = "https://github.com/fenglinbei/matrix-swarm/issues"
+
+[project.scripts]
+matrix-swarm = "matrix_swarm.cli:main"
+matrix-swarmd = "matrix_swarm.sdk.matrix_swarmd:main"
+matrix-lease = "matrix_swarm.sdk.matrix_lease:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["matrix_swarm*"]
+
+[tool.setuptools.package-data]
+matrix_swarm = [
+    "hub/*.yaml",
+    "skills/matrix-swarm/*.md",
+    "_web_dist/**/*",
+    "_web_dist/*",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

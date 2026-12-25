@@ -1,0 +1,63 @@
+# =============================================================================
+# Matrix Swarm Universal Container Deployment (Token & Zero-Trust Proxy Modes)
+#
+# Mode A — Team LAN / Tailscale (`token` mode, default):
+#   MATRIX_ADMIN_TOKEN="$(openssl rand -hex 24)" docker compose -f deploy/docker-compose.yml up -d --build
+#
+# Mode B — Zero-Trust Cloud (`proxy` mode behind Nginx / oauth2-proxy / Cloudflare Access):
+#   MATRIX_AUTH_MODE=proxy \
+#   MATRIX_PROXY_SECRET="$(openssl rand -hex 32)" \
+#   MATRIX_ALLOWED_EMAILS="alice@example.com,bob@example.com" \
+#   MATRIX_LOGIN_URL="/oauth2/start" \
+#   docker compose -f deploy/docker-compose.yml --profile reverse-proxy up -d --build
+# =============================================================================
+
+services:
+  matrix-swarm-hub:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: matrix-swarm:0.1.0
+    container_name: matrix-swarm-hub
+    restart: unless-stopped
+    ports:
+      - "${MATRIX_BIND_HOST:-127.0.0.1}:${MATRIX_PORT:-18770}:18770"
+    environment:
+      MATRIX_DATA_DIR: /data
+      # Auth tier: "token" (LAN / Tailscale) or "proxy" (oauth2-proxy / Cloudflare Access)
+      MATRIX_AUTH_MODE: "${MATRIX_AUTH_MODE:-token}"
+      # Token mode: if empty, Hub auto-generates /data/admin-token (0600) on first boot
+      MATRIX_ADMIN_TOKEN: "${MATRIX_ADMIN_TOKEN:-}"
+      # Proxy mode: shared HMAC/header secret injected by reverse proxy + email allowlist
+      MATRIX_PROXY_SECRET: "${MATRIX_PROXY_SECRET:-}"
+      MATRIX_ALLOWED_EMAILS: "${MATRIX_ALLOWED_EMAILS:-}"
+      MATRIX_LOGIN_URL: "${MATRIX_LOGIN_URL:-}"
+      # Optional custom declarative model routing policy path (hot-reloaded on mtime change)
+      MATRIX_MODELS_CONFIG: "${MATRIX_MODELS_CONFIG:-}"
+    volumes:
+      - matrix-swarm-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:18770/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Optional Nginx TLS / WebSocket / PWA edge proxy (`--profile reverse-proxy`)
+  nginx:
+    profiles: ["reverse-proxy"]
+    image: nginx:1.27-alpine
+    container_name: matrix-swarm-nginx
+    restart: unless-stopped
+    depends_on:
+      matrix-swarm-hub:
+        condition: service_healthy
+    ports:
+      - "${MATRIX_HTTP_PORT:-80}:80"
+      - "${MATRIX_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./nginx/matrix-swarm.docker.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  matrix-swarm-data:
+    driver: local

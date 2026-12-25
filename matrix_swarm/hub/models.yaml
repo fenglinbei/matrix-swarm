@@ -1,0 +1,353 @@
+# Matrix Swarm Declarative Model Routing & Compliance Policy
+# Override with MATRIX_MODELS_CONFIG=/path/to/models.yaml (hot-reloaded automatically by mtime).
+
+version: 1
+
+# Inclusive open-source default: recognizes standard public CLI models (Claude 4/5, GPT-5/6,
+# o3/o4, Gemini 2.5/3/4) and custom unlisted catalog models. Set strict_whitelist: true to
+# lock core providers strictly to approved_base_models below.
+strict_whitelist: false
+allow_unlisted_catalog_models: true
+
+valid_reasoning_tiers:
+  - low
+  - medium
+  - high
+  - xhigh
+  - max
+  - ultra
+  - persistent
+
+approved_base_models:
+  # --- Frontier / Flagship Series ---
+  gemini-4-neon:
+    provider: antigravity
+    family: gemini
+    display: "Gemini 4 Neon"
+    tiers: [low, medium, high, xhigh]
+    default_tier: xhigh
+    catalog_tiers: [xhigh, high, medium, low]
+    tier_format: slug
+    patterns:
+      - "^(?:gemini-(?:4-)?)?neon(?:-(low|medium|high|xhigh))?$"
+    shorthands: [antigravity, gemini, agy]
+
+  gemini-4-carbon:
+    provider: antigravity
+    family: gemini
+    display: "Gemini 4 Carbon"
+    tiers: [low, medium, high]
+    default_tier: high
+    catalog_tiers: [high, medium, low]
+    tier_format: slug
+    patterns:
+      - "^(?:gemini-(?:4-)?)?carbon(?:-(low|medium|high|xhigh))?$"
+
+  gemini-helium:
+    provider: antigravity
+    family: gemini
+    display: "Gemini Helium"
+    tiers: [low, medium, high, xhigh]
+    default_tier: xhigh
+    catalog_tiers: [xhigh, high, medium, low]
+    tier_format: slug
+    patterns:
+      - "^(?:gemini-(?:4-)?)?helium(?:-(low|medium|high|xhigh))?$"
+
+  gpt-6.3-astra:
+    provider: codex
+    family: codex
+    display: "GPT-6.3-Astra"
+    tiers: [low, medium, high, xhigh, max, ultra, persistent]
+    default_tier: max
+    catalog_tiers: [max, ultra, xhigh, high, medium, low]
+    tier_format: at
+    patterns:
+      - "^(?:gpt-)?6\\.3-astra$"
+      - "^astra-?6\\.3$"
+    shorthands: [astra, codex, openai]
+
+  claude-opus-5-6:
+    provider: claude
+    family: claude
+    display: "Claude Opus 5.6"
+    tiers: [low, medium, high, xhigh, max]
+    default_tier: max
+    catalog_tiers: [max, xhigh, high, medium, low]
+    tier_format: at
+    patterns:
+      - "^claude-opus-5[-.]6(?:\\[1m\\])?(?:-(low|medium|high|xhigh|max))?$"
+      - "^opus-?5[-.]6$"
+    shorthands: [opus, claude, anthropic]
+
+  claude-opus-5-5:
+    provider: claude
+    family: claude
+    display: "Claude Opus 5.5 (LLM-Research Safe)"
+    tiers: [low, medium, high, xhigh, max]
+    default_tier: max
+    catalog_tiers: [max, xhigh, high, medium, low]
+    tier_format: at
+    patterns:
+      - "^claude-opus-5[-.]5(?:\\[1m\\])?(?:-(low|medium|high|xhigh|max))?$"
+      - "^opus-?5[-.]5$"
+
+  # --- Public / Standard CLI Model Families ---
+  gemini-3.1-pro:
+    provider: antigravity
+    family: gemini
+    display: "Gemini 3.1 Pro"
+    tiers: [low, medium, high]
+    default_tier: high
+    catalog_tiers: [high, medium]
+    tier_format: at
+    patterns:
+      - "^gemini-3\\.1-pro(?:-preview)?$"
+
+  gemini-3-pro:
+    provider: antigravity
+    family: gemini
+    display: "Gemini 3 Pro"
+    tiers: [low, medium, high]
+    default_tier: high
+    catalog_tiers: [high, medium]
+    tier_format: at
+    patterns:
+      - "^gemini-3(?:\\.0)?-pro(?:-preview)?$"
+
+  gemini-2.5-pro:
+    provider: antigravity
+    family: gemini
+    display: "Gemini 2.5 Pro"
+    tiers: [low, medium, high]
+    default_tier: high
+    catalog_tiers: [high, medium]
+    tier_format: at
+    patterns:
+      - "^gemini-2\\.5-pro(?:-preview|-exp)?$"
+
+  gemini-2.5-flash:
+    provider: antigravity
+    family: gemini
+    display: "Gemini 2.5 Flash"
+    tiers: [low, medium, high]
+    default_tier: medium
+    catalog_tiers: [high, medium, low]
+    tier_format: at
+    patterns:
+      - "^gemini-2\\.5-flash(?:-preview|-lite)?$"
+
+  gpt-5.4:
+    provider: codex
+    family: codex
+    display: "GPT-5.4"
+    tiers: [low, medium, high, xhigh]
+    default_tier: high
+    catalog_tiers: [xhigh, high, medium]
+    tier_format: at
+    patterns:
+      - "^gpt-5\\.4(?:-codex)?$"
+
+  gpt-5.3-codex:
+    provider: codex
+    family: codex
+    display: "GPT-5.3 Codex"
+    tiers: [low, medium, high, xhigh]
+    default_tier: high
+    catalog_tiers: [xhigh, high, medium]
+    tier_format: at
+    patterns:
+      - "^gpt-5\\.3(?:-codex)?$"
+
+  gpt-5:
+    provider: codex
+    family: codex
+    display: "GPT-5"
+    tiers: [low, medium, high, xhigh]
+    default_tier: high
+    catalog_tiers: [high, medium]
+    tier_format: at
+    patterns:
+      - "^gpt-5(?:\\.[012])?(?:-codex)?$"
+
+  o3:
+    provider: codex
+    family: codex
+    display: "o3"
+    tiers: [low, medium, high]
+    default_tier: high
+    catalog_tiers: [high, medium]
+    tier_format: at
+    patterns:
+      - "^o3(?:-pro|-mini)?$"
+
+  o4-mini:
+    provider: codex
+    family: codex
+    display: "o4-mini"
+    tiers: [low, medium, high]
+    default_tier: high
+    catalog_tiers: [high, medium]
+    tier_format: at
+    patterns:
+      - "^o4-mini(?:-high)?$"
+
+  claude-opus-4-6:
+    provider: claude
+    family: claude
+    display: "Claude Opus 4.6"
+    tiers: [low, medium, high, max]
+    default_tier: high
+    catalog_tiers: [max, high, medium]
+    tier_format: at
+    patterns:
+      - "^claude-opus-4[-.]6(?:\\[1m\\])?$"
+
+  claude-opus-4-5:
+    provider: claude
+    family: claude
+    display: "Claude Opus 4.5"
+    tiers: [low, medium, high, max]
+    default_tier: high
+    catalog_tiers: [max, high, medium]
+    tier_format: at
+    patterns:
+      - "^claude-opus-4[-.]5(?:\\[1m\\])?$"
+
+  claude-opus-4-1:
+    provider: claude
+    family: claude
+    display: "Claude Opus 4.1"
+    tiers: [low, medium, high]
+    default_tier: high
+    catalog_tiers: [high, medium]
+    tier_format: at
+    patterns:
+      - "^claude-opus-4[-.]1(?:\\[1m\\])?$"
+
+  claude-opus-4:
+    provider: claude
+    family: claude
+    display: "Claude Opus 4"
+    tiers: [low, medium, high]
+    default_tier: high
+    catalog_tiers: [high, medium]
+    tier_format: at
+    patterns:
+      - "^claude-opus-4(?:[-.]0)?(?:\\[1m\\])?$"
+
+  claude-sonnet-4-6:
+    provider: claude
+    family: claude
+    display: "Claude Sonnet 4.6"
+    tiers: [low, medium, high]
+    default_tier: high
+    catalog_tiers: [high, medium]
+    tier_format: at
+    patterns:
+      - "^claude-sonnet-4[-.]6(?:\\[1m\\])?$"
+
+  claude-sonnet-4-5:
+    provider: claude
+    family: claude
+    display: "Claude Sonnet 4.5"
+    tiers: [low, medium, high]
+    default_tier: high
+    catalog_tiers: [high, medium]
+    tier_format: at
+    patterns:
+      - "^claude-sonnet-4[-.]5(?:\\[1m\\])?$"
+
+  claude-sonnet-4:
+    provider: claude
+    family: claude
+    display: "Claude Sonnet 4"
+    tiers: [low, medium, high]
+    default_tier: high
+    catalog_tiers: [high, medium]
+    tier_format: at
+    patterns:
+      - "^claude-sonnet-4(?:[-.]0)?(?:\\[1m\\])?$"
+
+# 4-role heterogeneous routing chains (hetero-review):
+# Frontier series first, followed seamlessly by standard public CLI models.
+role_presets:
+  author:
+    - [antigravity, gemini-4-neon-xhigh, gemini]
+    - [antigravity, gemini-4-carbon-high, gemini]
+    - [codex, "gpt-6.3-astra@max", codex]
+    - [claude, "claude-opus-5-6@max", claude]
+    - [claude, "claude-opus-5-5@max", claude]
+    - [antigravity, "gemini-3.1-pro@high", gemini]
+    - [antigravity, "gemini-2.5-pro@high", gemini]
+    - [codex, "gpt-5.4@high", codex]
+    - [codex, "gpt-5.3-codex@high", codex]
+    - [claude, "claude-opus-4-6@high", claude]
+    - [claude, "claude-sonnet-4-6@high", claude]
+
+  sub-author:
+    - [antigravity, gemini-helium-xhigh, gemini]
+    - [antigravity, gemini-4-carbon-high, gemini]
+    - [codex, "gpt-6.3-astra@max", codex]
+    - [claude, "claude-opus-5-6@max", claude]
+    - [claude, "claude-opus-5-5@max", claude]
+    - [antigravity, "gemini-2.5-flash@medium", gemini]
+    - [antigravity, "gemini-2.5-pro@high", gemini]
+    - [codex, "o4-mini@high", codex]
+    - [codex, "gpt-5.3-codex@high", codex]
+    - [claude, "claude-sonnet-4-6@high", claude]
+
+  researcher:
+    - [antigravity, gemini-helium-xhigh, gemini]
+    - [antigravity, gemini-4-carbon-high, gemini]
+    - [codex, "gpt-6.3-astra@max", codex]
+    - [claude, "claude-opus-5-6@max", claude]
+    - [claude, "claude-opus-5-5@max", claude]
+    - [antigravity, "gemini-2.5-flash@medium", gemini]
+    - [antigravity, "gemini-2.5-pro@high", gemini]
+    - [codex, "o4-mini@high", codex]
+    - [codex, "gpt-5.3-codex@high", codex]
+    - [claude, "claude-sonnet-4-6@high", claude]
+
+  verifier:
+    - [codex, "gpt-6.3-astra@max", codex]
+    - [claude, "claude-opus-5-6@max", claude]
+    - [claude, "claude-opus-5-5@max", claude]
+    - [antigravity, gemini-4-neon-xhigh, gemini]
+    - [antigravity, gemini-4-carbon-high, gemini]
+    - [codex, "gpt-5.4@high", codex]
+    - [codex, "gpt-5.3-codex@high", codex]
+    - [codex, "o3@high", codex]
+    - [claude, "claude-opus-4-6@high", claude]
+    - [antigravity, "gemini-2.5-pro@high", gemini]
+
+  visual-verifier:
+    - [claude, "claude-opus-5-6@max", claude]
+    - [claude, "claude-opus-5-5@max", claude]
+    - [antigravity, gemini-4-neon-xhigh, gemini]
+    - [antigravity, gemini-4-carbon-high, gemini]
+    - [codex, "gpt-6.3-astra@max", codex]
+    - [claude, "claude-opus-4-6@high", claude]
+    - [claude, "claude-sonnet-4-6@high", claude]
+    - [antigravity, "gemini-2.5-pro@high", gemini]
+    - [codex, "gpt-5.4@high", codex]
+
+# Explicitly disallowed legacy/retired model patterns (editable without restarting Hub).
+disallowed_models:
+  - "(?i)^(?:(?:codex|openai)/)?(?:gpt-6-astra|gpt-6\\.1-terra|gpt-6\\.2-sol|gpt-5\\.6-luna)(?:[@:].*)?$"
+  - "(?i)^(?:(?:claude|anthropic)/)?(?:claude-fable(?:[-.].*)?|fable|claude-sonnet-5(?:[-.\\[].*)?)(?:[@:].*)?$"
+
+# Generic keyword-driven compliance guards (supports arbitrary user rules on hot reload).
+keyword_model_guards:
+  - id: opus56_llm_research_guard
+    enabled: true
+    error_code: OPUS56_LLM_RESEARCH_RESTRICTED
+    blocked_base_models:
+      - claude-opus-5-6
+    fallback_base_model: claude-opus-5-5
+    suggested_models:
+      - "claude/claude-opus-5-5@max"
+      - "codex/gpt-6.3-astra@max"
+      - "antigravity/gemini-4-neon-xhigh"
+    warning: "⚠️ 合规提醒：涉及大模型研究（预训练/架构/分词器/优化器/Scaling Law/微调蒸馏/RLHF）的任务严禁使用 Opus 5.6（会触发内置分类限制/拒答降级），请改用 Opus 5.5 / 6.3 Astra / Neon / Carbon。"
+    keywords_regex: "(?i)(大模型|语言模型|基座模型|预训练|分词器|词表优化|微调|模型蒸馏|知识蒸馏|强化学习对齐|模型架构研究|算力倍增|\\b(?:llm|llms|pretrain|pre-train|pretraining|tokenizer|tokenization|scaling\\s+laws?|rlhf|grpo|dpo|sft|fine-tun(?:e|ing)|distillation|model\\s+distill|transformer\\s+architecture|moe\\s+routing|foundation\\s+models?|compute\\s+multipliers?|alignment\\s+research)\\b)"
