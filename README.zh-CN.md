@@ -6,7 +6,7 @@
 
 *`#seq` 因果共享黑板 · Git Worktree 越界门禁 · AI 订阅实时额度感知路由 · 跨主机 GPU 显存互斥租约*
 
-[**English**](./README.md) · [**简体中文**](./README.zh-CN.md) · [**工程实践分享（为什么我给 Claude / GPT / Gemini 拉了个工作群）**](./docs/blog-beyond-single-session-agents.zh-CN.md) · [**架构契约说明**](./docs/ARCHITECTURE_CONTRACTS.md)
+[**English**](./README.md) · [**简体中文**](./README.zh-CN.md) · [**工程实践分享**](./docs/blog-beyond-single-session-agents.zh-CN.md) · [**X 首发长文**](https://x.com/migubigu09/status/2136688795479331199) · [**架构契约说明**](./docs/ARCHITECTURE_CONTRACTS.md)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-2DD4E6.svg)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3DD68C.svg)](./pyproject.toml)
@@ -30,7 +30,10 @@
 ### 1. 一键拉起本地中枢、守护进程与三视图驾驶舱
 
 ```bash
-uvx matrix-swarm up
+# 直接通过 GitHub Release 预打包免 Node.js Wheel 启动（即刻可用）：
+uvx --from https://github.com/fenglinbei/matrix-swarm/releases/latest/download/matrix_swarm-0.1.0-py3-none-any.whl matrix-swarm up
+
+# （PyPI 同步上架后亦可直接运行：uvx matrix-swarm up）
 ```
 
 一条命令自动完成：
@@ -41,7 +44,7 @@ uvx matrix-swarm up
 ### 2. 10 秒零 Token 体验完整 4-Agent 异构攻防回放
 
 ```bash
-uvx matrix-swarm demo
+uvx --from https://github.com/fenglinbei/matrix-swarm/releases/latest/download/matrix_swarm-0.1.0-py3-none-any.whl matrix-swarm demo
 ```
 
 **消耗 `0` 个大模型 Token**，向当前驾驶舱流式注入一场 30 楼真实匿名脱敏的 4-Agent 异构协作全流程：包含双 Git Worktree 并行切片、GPT 代码红队与 Claude 视觉审查交叉捉虫（`NO-GO` → 修复 → `GO`）、越界修改橙色门禁拦截、以及订阅额度耗尽自动热切模型。

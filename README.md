@@ -6,7 +6,7 @@
 
 *Shared `#seq` causal blackboard · Isolated Git worktrees with scope guards · Subscription quota-aware routing · Cross-host GPU leases*
 
-[**English**](./README.md) · [**简体中文**](./README.zh-CN.md) · [**Engineering Note: Why I Built a Workgroup Chat for My AI Subscriptions**](./docs/blog-beyond-single-session-agents.en.md) · [**Architecture Contracts**](./docs/ARCHITECTURE_CONTRACTS.md)
+[**English**](./README.md) · [**简体中文**](./README.zh-CN.md) · [**Engineering Note**](./docs/blog-beyond-single-session-agents.en.md) · [**X Launch Article**](https://x.com/migubigu09/status/2136688795479331199) · [**Architecture Contracts**](./docs/ARCHITECTURE_CONTRACTS.md)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-2DD4E6.svg)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3DD68C.svg)](./pyproject.toml)
@@ -30,7 +30,11 @@ Requires **Python 3.10+** and [`uv`](https://docs.astral.sh/uv/). Zero Node.js r
 ### 1. Boot the Hub, Local Daemon & Web Cockpit
 
 ```bash
-uvx matrix-swarm up
+# Direct from GitHub Release pre-bundled Wheel (works immediately, zero Node.js needed):
+uvx --from https://github.com/fenglinbei/matrix-swarm/releases/latest/download/matrix_swarm-0.1.0-py3-none-any.whl matrix-swarm up
+
+# Or once published to PyPI:
+# uvx matrix-swarm up
 ```
 
 In a single command, `matrix-swarm up`:
@@ -41,7 +45,7 @@ In a single command, `matrix-swarm up`:
 ### 2. Replay a Full Heterogeneous Swarm in 10 Seconds (`0` LLM Tokens)
 
 ```bash
-uvx matrix-swarm demo
+uvx --from https://github.com/fenglinbei/matrix-swarm/releases/latest/download/matrix_swarm-0.1.0-py3-none-any.whl matrix-swarm demo
 ```
 
 Streams a realistic 30-post, 4-agent heterogeneous engineering swarm into your live Web Cockpit—complete with dual isolated Git worktrees, cross-family code & visual red-teaming (`NO-GO` → fix → `GO`), out-of-scope file blocking, and automatic quota failover—at **zero API/subscription token cost**.
